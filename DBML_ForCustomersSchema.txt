@@ -1,0 +1,56 @@
+// Use DBML to define your database structure
+// Docs: https://dbml.dbdiagram.io/docs
+
+Table Customers {
+
+  CustomerID int [pk, increment, not null]
+  FirstName varchar(30) [not null]
+  LastName varchar (30) [not null]
+  MiddleName varchar (30)
+  Status int [not null]
+  DateOfBirth date [not null]
+  }
+
+
+Table Products {
+  ProductID int [pk, increment, not null]
+  ProductName varchar(30) [not null]
+  ProductTypeID int [ref: > Categories.CategoryID, not null]
+  Price money
+}
+
+Table Categories {
+    CategoryID int [pk, increment, not null]
+      CategoryName varchar(50) [not null]
+      }
+
+
+Table Customer_Addresses {
+
+AddressID int [pk, increment, not null]
+CustomerID int [ref: > Customers.CustomerID, not null]
+AddressLine1 varchar(100) [not null]
+AddressLine2 varchar(100) [null]
+City varchar(50) [not null]
+Country varchar(50) [not null]
+Postcode varchar(10) [not null]
+
+}
+
+Table Orders {
+
+  OrderID int [pk, increment, not null]
+  CustomerID int [ref: > Customers.CustomerID, not null]
+  ShippingAddressID int [ref: > Customer_Addresses.AddressID, not null]
+  OrderDate datetime [not null]
+}
+
+Table Order_Items {
+OrderItemID int [pk, increment, not null]
+OrderID int [ref: > Orders.OrderID, not null]
+ProductID int [ref: > Products.ProductID, not null]
+Quantity int [not null]
+UnitPrice decimal (10,2) [not null]
+
+
+}
